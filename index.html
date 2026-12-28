@@ -1,0 +1,299 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+<meta name="theme-color" content="#140924" />
+<title>Only for my gheidoo ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+/* Design Tokens: Romantic Pixel Night Palette */
+:root{--bg1:#0b0518;--bg2:#1d0c35;--bg3:#3b1452;--pink:#ff9bd2;--pink2:#ff6fb7;--gold:#ffe79a;--lav:#e8d9f8;--err:#ff7b93;--ok:#86efac;--font-ar:"Cairo","Tahoma",sans-serif;--font-px:"Silkscreen",monospace;--msg:rgba(255,255,255,.72)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;min-height:100%;font-family:var(--font-ar);color:#fff;background:var(--bg1);overflow-x:hidden}
+/* Layered background: vignette + optional background.jpg + twilight gradient */
+body{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,rgba(11,5,24,.32),rgba(18,8,34,.48) 55%,rgba(9,4,19,.8)),radial-gradient(circle at 50% 35%,rgba(255,155,210,.18),transparent 58%),url("background.jpg"),linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+@media(max-width:768px){body{background-attachment:scroll}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;image-rendering:pixelated}
+#app{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+/* Pixel-framed card */
+.card{width:min(760px,100%);background:rgba(19,10,36,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:3px solid var(--pink);border-radius:4px;padding:clamp(22px,5vw,42px) clamp(16px,4vw,34px);box-shadow:0 0 0 3px rgba(20,10,36,.9),0 0 0 6px rgba(255,231,154,.22),0 18px 46px rgba(0,0,0,.45),0 0 34px rgba(255,155,210,.2);position:relative;text-align:center}
+.card.gate{width:min(440px,100%)}
+.card.admin{width:min(680px,100%);text-align:right;background:rgba(16,9,30,.86);border-color:var(--gold)}
+.card.msg{background:rgba(16,9,32,.44);border-color:rgba(255,183,223,.85)}
+.card::before,.card::after{content:"";position:absolute;top:8px;width:8px;height:8px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.card::before{right:8px}.card::after{left:8px}
+.heart{display:inline-flex;margin-bottom:12px;animation:beat 1.7s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,111,183,.7))}
+.heart svg{width:46px;height:42px;image-rendering:pixelated}
+@keyframes beat{0%,100%,28%,60%{transform:scale(1)}14%{transform:scale(1.13)}42%{transform:scale(1.09)}}
+.eyebrow{font-family:var(--font-px);font-size:11px;letter-spacing:2px;color:var(--pink);text-transform:uppercase;margin:0 0 10px;direction:ltr}
+.title{margin:0 0 10px;font-size:clamp(24px,5vw,32px);font-weight:900;color:var(--gold);text-shadow:3px 3px 0 rgba(36,13,54,.95)}
+.sub{margin:0 0 22px;font-size:clamp(14px,3.2vw,16px);color:var(--lav);line-height:1.7}
+/* Inputs & buttons */
+.pwrap{position:relative;display:flex;align-items:center;margin-bottom:14px}
+.pinput,.ainput,.atexta{width:100%;font-family:var(--font-ar);font-weight:800;color:#fff;background:rgba(12,6,26,.8);border:3px solid rgba(255,155,210,.6);border-radius:4px;outline:none}
+.pinput{padding:13px 44px;font-size:20px;text-align:center;letter-spacing:5px;direction:ltr}
+.pinput::placeholder{letter-spacing:0;font-size:14px;font-weight:600;color:rgba(232,217,248,.55)}
+.ainput,.atexta{padding:11px 13px;font-size:15px;border-width:2px}
+.atexta{min-height:140px;resize:vertical;line-height:1.8}
+.pinput:focus,.ainput:focus,.atexta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,231,154,.22)}
+.eye{position:absolute;left:10px;background:0;border:0;color:rgba(255,231,154,.85);cursor:pointer;padding:4px;display:inline-flex}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;font-family:var(--font-ar);font-size:16px;font-weight:800;color:#220e33;background:linear-gradient(180deg,#ffb4de,#ff82c7);border:3px solid #fff;border-radius:3px;box-shadow:0 4px 0 #4d194d,0 8px 18px rgba(255,111,183,.32);cursor:pointer;text-decoration:none;transition:transform .12s}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #4d194d}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.gold{background:linear-gradient(180deg,#fff1ba,#ffd66b);box-shadow:0 4px 0 #5b3b11}
+.btn.sec{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,183,223,.6);box-shadow:0 3px 0 rgba(10,4,24,.8);font-size:14px;padding:9px 13px;width:auto}
+.btn.gbtn{background:#fff;color:#1f2937;border-color:#e5e7eb;box-shadow:0 4px 0 #374151}
+.status{min-height:22px;margin:12px 0 0;font-size:14px;font-weight:700;line-height:1.6;color:var(--lav)}
+.status.err{color:var(--err)}.status.ok{color:var(--ok)}
+.shake{animation:shake .4s both}
+@keyframes shake{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+/* Cascading birthday message (bold + ~70% opacity) */
+.btitle{margin:0 0 20px;font-size:clamp(26px,6vw,46px);font-weight:900;line-height:1.3;color:var(--gold);text-shadow:3px 3px 0 rgba(48,16,66,.95),0 0 22px rgba(255,231,154,.4);opacity:0;transform:translateY(-30px) scale(.92);animation:drop .8s cubic-bezier(.22,1.15,.36,1) forwards}
+@keyframes drop{to{opacity:1;transform:translateY(0) scale(1)}}
+.bmsg{font-size:clamp(19px,3.8vw,27px);font-weight:800;line-height:1.95;color:var(--msg);text-shadow:0 2px 10px rgba(10,4,24,.88),2px 2px 0 rgba(20,8,36,.65);margin:0 auto;max-width:640px;word-wrap:break-word}
+.ml{margin:0;min-height:1.2em}.sp{height:.75em}
+.w{display:inline-block;margin-inline:.16em;opacity:0;transform:translateY(-26px) scale(.96);filter:blur(2px);animation:wdrop .6s cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes wdrop{to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.bsig{margin-top:24px;font-size:clamp(18px,3.5vw,23px);font-weight:800;color:var(--pink);text-shadow:2px 2px 0 rgba(36,13,54,.95);opacity:0;transform:translateY(-16px);animation:drop .7s forwards;animation-delay:var(--sd,1.5s)}
+.ctrls{margin-top:24px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;opacity:0;animation:fade .6s forwards;animation-delay:var(--cd,2s)}
+@keyframes fade{to{opacity:.9}}
+.chip{padding:7px 13px;font-family:var(--font-ar);font-size:12px;font-weight:700;color:#fff;background:rgba(16,8,30,.58);border:1.5px solid rgba(255,183,223,.45);border-radius:3px;cursor:pointer}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.3);border-top-color:var(--gold);border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* Admin panel */
+.ahead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px dashed rgba(255,231,154,.35);padding-bottom:12px;margin-bottom:16px}
+.ahead h1{margin:0;font-size:clamp(19px,4.5vw,25px);color:var(--gold)}
+.fg{margin-bottom:14px}.fg label{display:block;font-size:14px;font-weight:800;color:var(--pink);margin-bottom:5px}
+.hint{font-size:12px;color:rgba(232,217,248,.75);margin:5px 0 0;line-height:1.5}
+.uid{background:#080412;border:2px dashed var(--gold);border-radius:4px;padding:10px;margin:12px 0;font-family:monospace;font-size:13px;color:var(--gold);word-break:break-all;direction:ltr;text-align:center;user-select:all}
+.pv{margin-top:14px;padding:14px;border-radius:4px;border:2px dashed rgba(255,155,210,.5);background:rgba(14,7,28,.62);text-align:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;background:rgba(134,239,172,.14);color:var(--ok);border:1px solid rgba(134,239,172,.45);direction:ltr}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){.heart,.btitle,.w,.bsig,.ctrls{animation-duration:.01ms!important;animation-delay:0ms!important;opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main id="app"></main>
+<script type="module">
+/* Firebase SDK & project config (hbd-jayda) */
+import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyChp1veUorxvhul6IviuJPjaXGpQg0cr7c",
+  authDomain:"hbd-jayda.firebaseapp.com",
+  projectId:"hbd-jayda",
+  storageBucket:"hbd-jayda.firebasestorage.app",
+  messagingSenderId:"440036784167",
+  appId:"1:440036784167:web:867d48c2838f102c697602",
+  measurementId:"G-VT6GXXDYJQ"
+};
+
+let auth=null,db=null,initErr=null;
+try{const a=initializeApp(firebaseConfig);auth=getAuth(a);db=getFirestore(a)}catch(e){initErr=e;console.error(e)}
+
+/* Pixel fireworks & twinkling stars engine */
+const fx=(()=>{
+  const c=document.getElementById("fx"),x=c.getContext("2d"),P=4;
+  const red=matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const pal=["#ffe79a","#ff9bd2","#ff6fb7","#a8f7e2","#ffd1dc","#d8b4fe","#fff"];
+  let w=0,h=0,stars=[],rk=[],pt=[],ht=[],cel=false,t=0;
+  const s=v=>Math.round(v/P)*P;
+  function rsz(){
+    w=c.width=innerWidth;h=c.height=innerHeight;
+    stars=Array.from({length:Math.min(60,Math.max(22,w*h/15000|0))},()=>({x:s(Math.random()*w),y:s(Math.random()*h*.72),c:pal[Math.random()*pal.length|0],p:Math.random()*6.28,sp:.02+Math.random()*.03}));
+  }
+  function rocket(tx,ty){rk.push({x:tx??w*(.12+Math.random()*.76),y:h+10,vx:(Math.random()-.5)*1.1,vy:-(6.5+Math.random()*2.6),dy:ty??h*(.12+Math.random()*.38),c:pal[Math.random()*pal.length|0],tr:[]})}
+  function burst(bx,by,col,heart){
+    const n=heart?26:cel?32:20;
+    for(let i=0;i<n;i++){
+      if(heart){
+        const k=6.283*i/n;
+        pt.push({x:bx,y:by,vx:2.5*Math.pow(Math.sin(k),3),vy:-.16*(13*Math.cos(k)-5*Math.cos(2*k)-2*Math.cos(3*k)-Math.cos(4*k)),l:1,d:.014,c:i%2?"#ffe79a":"#ff6fb7",g:.022});
+      }else{
+        const a=6.283*i/n+(Math.random()-.5)*.2,sp=1.6+Math.random()*3;
+        pt.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,d:.013+Math.random()*.012,c:i%3?col:pal[Math.random()*pal.length|0],g:.046});
+      }
+    }
+  }
+  function drawH(hx,hy,col,al){
+    const g=["0110110","1111111","1111111","0111110","0011100","0001000"];
+    x.globalAlpha=al;x.fillStyle=col;
+    g.forEach((r,ri)=>[...r].forEach((v,ci)=>{if(v==="1")x.fillRect(s(hx+ci*3),s(hy+ri*3),3,3)}));
+    x.globalAlpha=1;
+  }
+  function loop(){
+    x.clearRect(0,0,w,h);
+    for(const st of stars){st.p+=st.sp;x.globalAlpha=.25+.65*(.5+.5*Math.sin(st.p));x.fillStyle=st.c;x.fillRect(st.x,st.y,P,P)}
+    x.globalAlpha=1;
+    if(!red){
+      if(++t>=(cel?50:110)){t=0;rocket();if(cel&&Math.random()>.35)ht.push({x:Math.random()*w,y:h+20,vy:-(.6+Math.random()*.7),d:Math.random()*6.28,c:Math.random()>.4?"#ff9bd2":"#ffe79a"})}
+      for(let i=rk.length-1;i>=0;i--){
+        const r=rk[i];r.tr.push({x:r.x,y:r.y});if(r.tr.length>7)r.tr.shift();
+        r.x+=r.vx;r.y+=r.vy;r.vy+=.04;
+        r.tr.forEach((q,j)=>{x.globalAlpha=(j+1)/14;x.fillStyle=r.c;x.fillRect(s(q.x),s(q.y),P,P)});
+        x.globalAlpha=1;x.fillStyle="#fff8dc";x.fillRect(s(r.x),s(r.y),P,P*2);
+        if(r.y<=r.dy||r.vy>=-.5){burst(r.x,r.y,r.c,cel&&Math.random()>.55);rk.splice(i,1)}
+      }
+      for(let i=pt.length-1;i>=0;i--){
+        const p=pt[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.l-=p.d;
+        if(p.l<=0){pt.splice(i,1);continue}
+        x.globalAlpha=p.l;x.fillStyle=p.c;x.fillRect(s(p.x),s(p.y),P,P);
+      }
+      x.globalAlpha=1;
+      for(let i=ht.length-1;i>=0;i--){
+        const q=ht[i];q.y+=q.vy;q.d+=.025;drawH(q.x+Math.sin(q.d)*14,q.y,q.c,.65);
+        if(q.y<-30)ht.splice(i,1);
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  addEventListener("resize",rsz);rsz();
+  if(!red){setTimeout(()=>rocket(w*.25,h*.24),350);setTimeout(()=>rocket(w*.75,h*.2),1100)}
+  requestAnimationFrame(loop);
+  return{celebrate(){cel=true;if(!red)[.2,.5,.8,.36,.64].forEach((r,i)=>setTimeout(()=>rocket(w*r,h*(.15+i%2*.12)),i*230))},stop(){cel=false}};
+})();
+
+/* Helpers */
+const root=document.getElementById("app"),$=id=>document.getElementById(id);
+let unMsg=null,unAuth=null,cdT=null;
+const clearAll=()=>{if(unMsg){unMsg();unMsg=null}if(unAuth){unAuth();unAuth=null}if(cdT){clearInterval(cdT);cdT=null}};
+const isAdmin=()=>{const p=location.pathname.toLowerCase().replace(/\/+$/,""),h=location.hash.toLowerCase();return p.endsWith("/admin")||p.endsWith("/admin.html")||h==="#admin"||h==="#/admin"||new URLSearchParams(location.search).get("admin")==="1"};
+const cleanCode=r=>{const v=(r||"").trim();return(!v||v.length>64||v.includes("/")||v==="."||v==="..")?null:v};
+const heartSVG='<svg viewBox="0 0 14 12" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="2" fill="#ff9bd2"/><rect x="8" y="0" width="4" height="2" fill="#ff9bd2"/><rect x="0" y="2" width="14" height="4" fill="#ff6fb7"/><rect x="2" y="2" width="2" height="2" fill="#ffe79a"/><rect x="2" y="6" width="10" height="2" fill="#ff6fb7"/><rect x="4" y="8" width="6" height="2" fill="#e6499c"/><rect x="6" y="10" width="2" height="2" fill="#c93685"/></svg>';
+const eyeSVG=o=>o?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.9 17.9A11 11 0 0 1 12 20c-7 0-11-8-11-8a22 22 0 0 1 5-6M9.9 4.2A9 9 0 0 1 12 4c7 0 11 8 11 8a22 22 0 0 1-2.2 3.2M1 1l22 22"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const getS=k=>{try{return+sessionStorage.getItem(k)||0}catch{return 0}},setS=(k,v)=>{try{sessionStorage.setItem(k,String(v))}catch{}};
+function copySafe(t){try{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");document.body.removeChild(a);return ok}catch{return false}}
+
+/* PUBLIC VIEW: Password Gate */
+function renderGate(){
+  clearAll();fx.stop();document.title="Only for my gheidoo ✨";
+  root.innerHTML=`<section class="card gate" id="gc"><div class="heart">${heartSVG}</div><p class="eyebrow">Secret Birthday Note</p><h1 class="title" dir="ltr">Only for my gheidoo</h1><p class="sub" dir="ltr">Write the password for your Birthday message</p><form id="uf" autocomplete="off"><div class="pwrap"><input type="password" id="pi" class="pinput" placeholder="اكتبي الكود هنا" maxlength="64" required/><button type="button" id="eb" class="eye" aria-label="إظهار أو إخفاء الكود">${eyeSVG(0)}</button></div><button type="submit" id="ub" class="btn">افتحي الرسالة ✨</button></form><p id="gs" class="status" role="status"></p></section>`;
+  const gc=$("gc"),pi=$("pi"),ub=$("ub"),gs=$("gs"),eb=$("eb");let vis=0;
+  eb.onclick=()=>{vis=!vis;pi.type=vis?"text":"password";eb.innerHTML=eyeSVG(vis);pi.focus()};
+  const shake=()=>{gc.classList.remove("shake");void gc.offsetWidth;gc.classList.add("shake")};
+  const lockUI=()=>{const rem=Math.ceil((getS("hl")-Date.now())/1e3);if(rem>0){ub.disabled=true;gs.className="status err";gs.textContent=`استني ${rem} ثانية وجرّبي تاني يا قمر 💗`;return true}if(cdT){clearInterval(cdT);cdT=null}ub.disabled=false;return false};
+  if(lockUI())cdT=setInterval(lockUI,500);
+  $("uf").onsubmit=async e=>{
+    e.preventDefault();if(lockUI())return;
+    if(!db||initErr){gs.className="status err";gs.textContent="في مشكلة في الاتصال بقاعدة البيانات.";return}
+    const code=cleanCode(pi.value);
+    if(!code){gs.className="status err";gs.textContent="اكتبي الكود بشكل صحيح.";shake();return}
+    ub.disabled=true;gs.className="status";gs.innerHTML='<span class="spin"></span> جاري فتح الرسالة...';
+    try{
+      const snap=await getDoc(doc(db,"birthday",code));
+      await new Promise(r=>setTimeout(r,400));
+      if(!snap.exists()){
+        const tr=getS("ht")+1;setS("ht",tr);shake();pi.value="";pi.focus();
+        if(tr>=5){setS("ht",0);setS("hl",Date.now()+15000);lockUI();cdT=setInterval(lockUI,500)}
+        else{ub.disabled=false;gs.className="status err";gs.textContent="الكود ده مش صح.. جرّبي تاني 💗"}
+        return;
+      }
+      setS("ht",0);setS("hl",0);renderMsg(code,snap.data()||{});
+    }catch(err){console.error(err);ub.disabled=false;gs.className="status err";gs.textContent="حصلت مشكلة في تحميل الرسالة، اتأكدي من النت وجرّبي تاني."}
+  };
+}
+
+/* Falling word-by-word cascade (preserves Arabic letter joining) */
+function cascade(el,text){
+  el.innerHTML="";
+  const lines=String(text||"").replace(/\r\n/g,"\n").split("\n");
+  const total=lines.reduce((n,l)=>n+l.trim().split(/\s+/).filter(Boolean).length,0);
+  const step=total?Math.min(110,Math.max(40,3200/total)):80;
+  let ms=480;
+  lines.forEach(line=>{
+    const tr=line.trim();
+    if(!tr){const sp=document.createElement("div");sp.className="sp";el.appendChild(sp);ms+=130;return}
+    const p=document.createElement("p");p.className="ml";p.dir="auto";
+    tr.split(/\s+/).filter(Boolean).forEach(wd=>{
+      const s=document.createElement("span");s.className="w";s.style.setProperty("--d",`${Math.round(ms)}ms`);s.textContent=wd;p.appendChild(s);ms+=step;
+    });
+    el.appendChild(p);ms+=110;
+  });
+  return Math.round(ms);
+}
+
+/* PUBLIC VIEW: Unlocked Birthday Message */
+function renderMsg(code,initData){
+  clearAll();fx.celebrate();let cur=initData||{};
+  function paint(d){
+    const title=d.title?String(d.title):"Happy Birthday, Gheidoo ✨";
+    document.title=title;
+    root.innerHTML=`<section class="card msg"><div class="heart">${heartSVG}</div><h1 class="btitle" id="bt" dir="auto"></h1><div class="bmsg" id="bm"></div><div class="bsig" id="bs" dir="auto"></div><div class="ctrls" id="bc"><button class="chip" id="rp">إعادة عرض الرسالة ✨</button><button class="chip" id="lk">قفل</button></div></section>`;
+    $("bt").textContent=title;
+    const end=cascade($("bm"),d.message||"");
+    $("bs").textContent=d.signature?String(d.signature):"";
+    $("bs").style.setProperty("--sd",`${end+140}ms`);
+    $("bc").style.setProperty("--cd",`${end+560}ms`);
+    $("rp").onclick=()=>{fx.celebrate();paint(cur)};
+    $("lk").onclick=renderGate;
+  }
+  paint(cur);
+  try{unMsg=onSnapshot(doc(db,"birthday",code),sn=>{if(!sn.exists()){renderGate();return}const nx=sn.data()||{};if(nx.title!==cur.title||nx.message!==cur.message||nx.signature!==cur.signature){cur=nx;paint(cur)}})}catch{}
+}
+
+/* PRIVATE ADMIN PANEL (#admin or /admin or ?admin=1) */
+function renderAdmin(){
+  clearAll();fx.stop();document.title="لوحة التعديل";
+  root.innerHTML=`<section class="card admin"><div class="ahead"><h1>لوحة تعديل الرسالة ❤️</h1><a href="#" id="gp" class="btn sec">عرض الصفحة</a></div>
+<div id="a1"><p class="sub" style="text-align:right;margin-bottom:14px">خاصة ومحمية بحساب Google المصرّح له في Firestore.</p><button id="gl" class="btn gbtn">تسجيل الدخول بحساب Google</button></div>
+<div id="a2" class="hide" style="text-align:center;padding:20px 0"><span class="spin"></span><p class="status">جاري التحقق...</p></div>
+html
+<div id="a3" class="hide"><p class="status err" style="margin-top:0">الحساب غير مضاف كأدمن في admins بعد. انسخ الـ UID وأضفه مع enabled = true.</p><div class="uid" id="uval"></div><div class="acts"><button id="cuid" class="btn gold" style="flex:1">نسخ UID</button><button id="rc" class="btn sec">إعادة الفحص</button><button id="lo1" class="btn sec">خروج</button></div></div>
+<div id="a4" class="hide"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="badge" id="ubg">Admin ✅</span><button id="lo2" class="btn sec">خروج</button></div>
+<form id="af" autocomplete="off"><div class="fg"><label>الكود السري</label><div class="pwrap" style="margin:0"><input type="password" id="cc" class="ainput" style="padding-left:42px;direction:ltr;text-align:center;letter-spacing:3px" maxlength="64" required/><button type="button" id="tc" class="eye">${eyeSVG(0)}</button></div><p class="hint">عند تغيير الكود وحفظه يُقفل القديم تلقائياً.</p></div>
+<div class="fg"><label>العنوان</label><input id="ct" class="ainput" maxlength="120" dir="auto"/></div>
+<div class="fg"><label>نص الرسالة (Bold • شفافية 70%)</label><textarea id="cm" class="atexta" dir="auto" required></textarea></div>
+<div class="fg"><label>التوقيع</label><input id="cs" class="ainput" maxlength="120" dir="auto"/></div>
+<div class="pv"><div id="pt" style="font-size:20px;font-weight:900;color:var(--gold)" dir="auto"></div><p id="pm" style="font-size:16px;font-weight:800;color:var(--msg);white-space:pre-wrap;margin:8px 0" dir="auto"></p><p id="ps" style="font-size:15px;font-weight:800;color:var(--pink);margin:0" dir="auto"></p></div>
+<div class="acts"><button type="submit" id="sv" class="btn gold">حفظ ونشر ❤️</button></div></form></div><p id="as" class="status"></p></section>`;
+  const as=$("as"),st=(m,k="")=>{as.className="status "+k;as.textContent=m};
+  const show=n=>["a1","a2","a3","a4"].forEach((id,i)=>$(id).classList.toggle("hide",i+1!==n));
+  const pv=()=>{$("pt").textContent=$("ct").value||"عنوان الرسالة";$("pm").textContent=$("cm").value||"نص الرسالة...";$("ps").textContent=$("cs").value};
+  ["ct","cm","cs"].forEach(id=>$(id).oninput=pv);
+  let oldC="",cv=0;
+  $("tc").onclick=()=>{cv=!cv;$("cc").type=cv?"text":"password";$("tc").innerHTML=eyeSVG(cv)};
+  $("gp").onclick=e=>{e.preventDefault();try{history.pushState(null,"",location.pathname.replace(/\/admin(\.html)?$/i,"/")||"/")}catch{location.hash=""}renderGate()};
+  if(!auth||!db||initErr){st("فشل الاتصال بـ Firebase.","err");$("gl").disabled=true;return}
+  $("gl").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>st("فشل الدخول: "+(e.code==="auth/unauthorized-domain"?"أضف الدومين في Firebase Authorized domains.":e.message),"err"));
+  const out=()=>signOut(auth).catch(e=>st(e.message,"err"));$("lo1").onclick=$("lo2").onclick=out;
+  $("cuid").onclick=()=>st(copySafe($("uval").textContent)?"تم نسخ UID ✅":"انسخه يدوياً.","ok");
+  async function load(u){
+    if(!u){oldC="";show(1);return}show(2);
+    try{
+      const ad=await getDoc(doc(db,"admins",u.uid));
+      if(!ad.exists()||ad.data().enabled!==true){$("uval").textContent=u.uid;show(3);return}
+      $("ubg").textContent=`Admin ✅ • ${u.email||""}`;
+      const cf=await getDoc(doc(db,"config","settings"));oldC=cf.exists()?(cf.data().code||""):"";$("cc").value=oldC;
+      if(oldC){const ms=await getDoc(doc(db,"birthday",oldC));if(ms.exists()){const d=ms.data();$("ct").value=d.title||"";$("cm").value=d.message||"";$("cs").value=d.signature||""}}
+      pv();show(4);st("جاهز للتعديل والحفظ.","ok");
+    }catch(e){$("uval").textContent=u.uid;show(3);st("خطأ: "+(e.message||e.code),"err")}
+  }
+  $("rc").onclick=()=>load(auth.currentUser);
+  $("af").onsubmit=async e=>{
+    e.preventDefault();const nc=cleanCode($("cc").value);
+    if(!nc)return st("اكتب كود صحيح بدون /.","err");
+    $("sv").disabled=true;st("جاري الحفظ...");
+    try{
+      const pay={title:$("ct").value.trim(),message:$("cm").value,signature:$("cs").value.trim(),updatedAt:new Date().toISOString()};
+      await setDoc(doc(db,"birthday",nc),pay);
+      await setDoc(doc(db,"config","settings"),{code:nc,updatedAt:pay.updatedAt});
+      if(oldC&&oldC!==nc)try{await deleteDoc(doc(db,"birthday",oldC))}catch{}
+      oldC=nc;pv();st("اتحفظت واتنشرت بنجاح! ❤️","ok");
+    }catch(err){st("فشل الحفظ: "+(err.message||err.code),"err")}finally{$("sv").disabled=false}
+  };
+  unAuth=onAuthStateChanged(auth,load);
+}
+
+const boot=()=>isAdmin()?renderAdmin():renderGate();
+addEventListener("hashchange",boot);addEventListener("popstate",boot);boot();
+</script>
+</body>
+</html>
